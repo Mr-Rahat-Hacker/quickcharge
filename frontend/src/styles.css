@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --qc-green: #006B4F;
+  --qc-green-dark: #00533D;
+  --qc-green-light: #E8F4F0;
+  --qc-navy: #102A43;
+  --qc-electric: #B7E34B;
+  --qc-bg: #FFFFFF;
+  --qc-surface: #F5F7F9;
+  --qc-text: #182230;
+  --qc-muted: #475467;
+  --qc-border: #E4E7EC;
+}
+
+@layer base {
+  html, body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: var(--qc-text);
+    background-color: var(--qc-bg);
+    margin: 0;
+    padding: 0;
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Manrope', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  .qc-container {
+    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .qc-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-[#006B4F] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#00533D] focus:outline-none focus:ring-2 focus:ring-[#006B4F]/30 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .qc-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-[#D0D5DD] bg-white px-4 py-2.5 text-sm font-semibold text-[#182230] transition hover:bg-[#F5F7F9] focus:outline-none focus:ring-2 focus:ring-[#102A43]/15 disabled:opacity-50;
+  }
+  .qc-btn-navy {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-[#102A43] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1E3A5F] disabled:opacity-50;
+  }
+  .qc-input {
+    @apply w-full rounded-lg border border-[#D0D5DD] bg-white px-3.5 py-2.5 text-sm text-[#182230] placeholder:text-[#667085] focus:border-[#006B4F] focus:outline-none focus:ring-2 focus:ring-[#006B4F]/15;
+  }
+  .qc-label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-[#475467];
+  }
+  .qc-card {
+    @apply rounded-xl border border-[#E4E7EC] bg-white shadow-sm;
+  }
+  .qc-table {
+    @apply w-full border-collapse text-left text-sm;
+  }
+  .qc-table thead th {
+    @apply border-b border-[#E4E7EC] bg-[#F5F7F9] px-4 py-3 text-xs font-semibold uppercase tracking-wide text-[#475467];
+  }
+  .qc-table tbody td {
+    @apply border-b border-[#F2F4F7] px-4 py-3 text-[#182230];
+  }
+  .qc-table tbody tr:hover td {
+    @apply bg-[#F9FAFB];
+  }
+  .qc-badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold;
+  }
+  .qc-badge-green { @apply bg-[#ECFDF3] text-[#006B4F]; }
+  .qc-badge-amber { @apply bg-[#FFFAEB] text-[#B54708]; }
+  .qc-badge-blue { @apply bg-[#EFF8FF] text-[#175CD3]; }
+  .qc-badge-red { @apply bg-[#FEF3F2] text-[#B42318]; }
+  .qc-badge-grey { @apply bg-[#F2F4F7] text-[#475467]; }
+}
+
+/* Custom Leaflet marker polish */
+.qc-marker-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  border: 2.5px solid #FFFFFF;
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(16, 42, 67, 0.28);
+  transition: transform 0.15s ease;
+}
+.qc-marker-pin:hover { transform: scale(1.15); }
+.leaflet-container { font-family: 'Inter', system-ui, sans-serif; z-index: 1; }

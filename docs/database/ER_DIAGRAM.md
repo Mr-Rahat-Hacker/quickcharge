@@ -1,0 +1,50 @@
+# QuickCharge Database ER Diagram
+
+```mermaid
+erDiagram
+    users ||--o{ user_roles : has
+    roles ||--o{ user_roles : assigned
+    roles ||--o{ role_permissions : grants
+    permissions ||--o{ role_permissions : included
+    users ||--o{ refresh_tokens : owns
+    users ||--o{ login_history : logs
+    users ||--o| driver_profiles : extends
+    users ||--o| host_profiles : extends
+    users ||--o{ vehicles : owns
+    vehicle_models ||--o{ vehicles : references
+    vehicles ||--o{ vehicle_connectors : supports
+    connector_types ||--o{ vehicle_connectors : defines
+    host_profiles ||--o{ host_properties : owns
+    host_profiles ||--o{ host_applications : submits
+    host_applications ||--o{ host_documents : attaches
+    host_applications ||--o{ verification_requests : triggers
+    verification_requests ||--o{ field_inspections : executes
+    field_inspections ||--o| inspection_reports : generates
+    host_profiles ||--o{ charging_stations : operates
+    charging_stations ||--o{ charging_devices : hosts
+    charging_devices ||--o{ charging_ports : exposes
+    connector_types ||--o{ charging_ports : specifies
+    charging_stations ||--o{ station_amenities : offers
+    charging_stations ||--o{ station_tariffs : prices
+    charging_devices ||--o{ device_telemetry : emits
+    charging_devices ||--o{ device_heartbeats : sends
+    charging_devices ||--o{ device_commands : receives
+    charging_ports ||--o{ bookings : reserves
+    users ||--o{ bookings : places
+    bookings ||--o| charging_sessions : initiates
+    charging_sessions ||--o{ meter_readings : records
+    charging_sessions ||--o{ offline_sync_events : reconciles
+    charging_sessions ||--o| payment_orders : billed_by
+    payment_orders ||--o{ payments : settled_by
+    payments ||--o| invoices : invoiced_by
+    invoices ||--o{ invoice_items : details
+    payments ||--o{ financial_ledger : journaled
+    payments ||--o| host_earnings : credits
+    host_profiles ||--o{ settlements : paid_via
+    settlements ||--o{ settlement_items : groups
+    host_earnings ||--o| settlement_items : included_in
+    charging_stations ||--o{ reviews : reviewed_by
+    users ||--o{ support_tickets : raises
+    payments ||--o{ disputes : contested_by
+    charging_sessions ||--o{ anomaly_alerts : flagged_by
+```

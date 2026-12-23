@@ -1,0 +1,75 @@
+spring:
+  application:
+    name: quickcharge-backend
+  servlet:
+    multipart:
+      max-file-size: 15MB
+      max-request-size: 25MB
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+        format_sql: false
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+  jackson:
+    time-zone: UTC
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when_authorized
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+
+quickcharge:
+  jwt:
+    secret: ${QUICKCHARGE_JWT_SECRET:quickcharge-dev-only-jwt-signing-key-pune-maharashtra-2026-change-in-production}
+    access-expiration-ms: ${JWT_ACCESS_EXPIRATION_MS:900000}
+    refresh-expiration-ms: ${JWT_REFRESH_EXPIRATION_MS:604800000}
+  cookie:
+    secure: ${QUICKCHARGE_COOKIE_SECURE:false}
+  cors:
+    allowed-origins: ${QUICKCHARGE_CORS_ORIGINS:http://localhost:4200,http://localhost:80,http://127.0.0.1:4200,http://127.0.0.1:80}
+  minio:
+    enabled: ${QUICKCHARGE_MINIO_ENABLED:true}
+    endpoint: ${QUICKCHARGE_MINIO_ENDPOINT:http://localhost:9000}
+    access-key: ${QUICKCHARGE_MINIO_ACCESS_KEY:quickcharge_minio}
+    secret-key: ${QUICKCHARGE_MINIO_SECRET_KEY:qc_dev_minio_secret_change_me}
+    bucket-documents: ${MINIO_BUCKET_DOCUMENTS:quickcharge-documents}
+    bucket-stations: ${MINIO_BUCKET_STATIONS:quickcharge-stations}
+    bucket-invoices: ${MINIO_BUCKET_INVOICES:quickcharge-invoices}
+  mqtt:
+    enabled: ${QUICKCHARGE_MQTT_ENABLED:true}
+    broker-url: ${QUICKCHARGE_MQTT_BROKER_URL:tcp://localhost:1883}
+    client-id-prefix: ${MQTT_CLIENT_ID_PREFIX:quickcharge-backend}
+  payment:
+    provider: ${PAYMENT_PROVIDER:MOCK}
+    default-commission-bps: ${DEFAULT_COMMISSION_BPS:1000}
+  simulator:
+    base-url: ${SIMULATOR_BASE_URL:http://localhost:8095}
+  mail:
+    provider: ${MAIL_PROVIDER:mock}

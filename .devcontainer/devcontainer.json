@@ -1,0 +1,37 @@
+name: quickcharge-dev
+image: mcr.microsoft.com/devcontainers/universal:2
+features:
+  ghcr.io/devcontainers/features/java:1:
+    version: "21"
+    installMaven: true
+  ghcr.io/devcontainers/features/node:1:
+    version: "22"
+  ghcr.io/devcontainers/features/python:1:
+    version: "3.12"
+  ghcr.io/devcontainers/features/docker-in-docker:2: {}
+forwardPorts:
+  - 4200
+  - 8080
+  - 8095
+  - 5432
+  - 6379
+  - 1883
+  - 9000
+  - 9001
+portsAttributes:
+  "4200":
+    label: "QuickCharge Frontend"
+  "8080":
+    label: "QuickCharge Backend API"
+  "8095":
+    label: "IoT Device Simulator"
+  "9001":
+    label: "MinIO Console"
+postCreateCommand: "cp -n .env.example .env || true"
+customizations:
+  vscode:
+    extensions:
+      - angular.ng-template
+      - vscjava.vscode-java-pack
+      - ms-python.python
+      - dbaeumer.vscode-eslint

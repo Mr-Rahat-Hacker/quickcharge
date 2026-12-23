@@ -1,0 +1,45 @@
+# Environment & secrets
+.env
+*.local
+*.pem
+*.key
+secrets/
+
+# Java / Maven
+backend/target/
+*.class
+*.jar
+!backend/.mvn/wrapper/maven-wrapper.jar
+*.log
+
+# Angular / Node
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+npm-debug.log*
+yarn-error.log*
+
+# Python simulator
+device-simulator/__pycache__/
+device-simulator/*.db
+device-simulator/.venv/
+device-simulator/data/
+
+# Testing
+tests/e2e/test-results/
+tests/e2e/playwright-report/
+coverage/
+
+# Docker / runtime data
+infrastructure/mqtt/data/
+infrastructure/mqtt/log/
+postgres_data/
+minio_data/
+redis_data/
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

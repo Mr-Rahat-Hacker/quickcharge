@@ -1,0 +1,24 @@
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/quickcharge}
+    username: ${SPRING_DATASOURCE_USERNAME:quickcharge}
+    password: ${SPRING_DATASOURCE_PASSWORD:qc_dev_pg_password_change_me}
+    hikari:
+      maximum-pool-size: 15
+      minimum-idle: 3
+  data:
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST:localhost}
+      port: ${SPRING_DATA_REDIS_PORT:6379}
+  flyway:
+    # Include development-only realistic Pune seed data
+    locations: classpath:db/migration,classpath:db/seed
+  jpa:
+    hibernate:
+      ddl-auto: none
+
+logging:
+  level:
+    com.quickcharge: INFO
+    org.springframework.security: WARN
+    org.flywaydb: INFO
